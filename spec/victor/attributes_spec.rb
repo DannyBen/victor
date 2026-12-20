@@ -27,6 +27,16 @@ describe Victor::Attributes do
       attrs = { points: [1, 2, 3, 4] }
       expect(subject.to_s).to eq 'points="1 2 3 4"'
     end
+
+    it 'writes numbers as is' do
+      attrs = { x: 1, stroke_width: 1.25, big: 1e20, neg: -0.0 }
+      expect(subject.to_s).to eq 'x="1" stroke-width="1.25" big="1.0e+20" neg="-0.0"'
+    end
+
+    it 'accepts string keys' do
+      attrs = { 'data_raw' => 'value' }
+      expect(subject.to_s).to eq 'data-raw="value"'
+    end
   end
 
   describe '#to_style' do

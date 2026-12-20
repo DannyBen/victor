@@ -18,6 +18,8 @@ module Victor
           "#{key}=\"#{style}\""
         when Array
           "#{key}=\"#{value.join ' '}\""
+        when Integer, Float
+          "#{key}=\"#{value}\""
         else
           "#{key}=#{value.to_s.encode(xml: :attr)}"
         end
