@@ -18,12 +18,12 @@ AllCops:
   Exclude:
     - 'dev/**/*'
 
-# There is a special use case that needs this
+# The block return value regression test intentionally uses "if false"
 Lint/LiteralAsCondition:
   Exclude:
-    - 'spec/**/*'
+    - spec/victor/svg_spec.rb
 
-# `SVGBase#element` is a bit complex
+# `SVGBase#tag` is a bit complex
 Metrics/PerceivedComplexity:
   Max: 11
 
@@ -41,7 +41,3 @@ Style/MixinUsage:
 Security/MarshalLoad:
   Exclude:
     - spec/victor/svg_marshaling_spec.rb
-
-RSpec/ExampleLength:
-  Exclude:
-    - spec/victor/svg_spec.rb
