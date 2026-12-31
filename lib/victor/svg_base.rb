@@ -24,8 +24,8 @@ module Victor
 
     def setup(attributes = nil)
       attributes = attributes ? attributes.dup : {}
-      attributes[attributes.key?('width') ? 'width' : :width] ||= '100%'
-      attributes[attributes.key?('height') ? 'height' : :height] ||= '100%'
+      attributes[attributes.has_key?('width') ? 'width' : :width] ||= '100%'
+      attributes[attributes.has_key?('height') ? 'height' : :height] ||= '100%'
 
       @template = attributes[:template] || @template || :default
       @glue = attributes[:glue] || @glue || "\n"

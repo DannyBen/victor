@@ -19,7 +19,7 @@ describe Victor::SVG do
       subject { described_class.new style: { color: 'red', anything: 10 } }
 
       it 'converts the nested attributes to style' do
-        expect(subject.svg_attributes.to_s).to match(/style="color:red; anything:10"/)
+        expect(subject.svg_attributes.to_s).to include('style="color:red; anything:10"')
       end
     end
 

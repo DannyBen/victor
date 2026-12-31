@@ -8,7 +8,7 @@ jobs:
     name: Ruby ${{ matrix.ruby }}
     runs-on: ubuntu-latest
     strategy:
-      matrix: { ruby: ['3.2', '3.3', '3.4', '4.0'] }
+      matrix: { ruby: ['3.3', '3.4', '4.0', '4.1'] }
 
     steps:
     - name: Checkout code
