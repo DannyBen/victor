@@ -1,6 +1,14 @@
 Changelog
 ========================================
 
+v0.5.1 - 2026-12-31
+----------------------------------------
+
+- Drop support for Ruby 3.0 [`a456333`](https://github.com/DannyBen/victor/commit/a456333)
+- Drop support for Ruby < 3.3 [`caee69f`](https://github.com/DannyBen/victor/commit/caee69f)
+- Compare [`v0.5.0..v0.5.1`](https://github.com/dannyben/victor/compare/v0.5.0..v0.5.1)
+
+
 v0.5.0 - 2024-08-29
 ----------------------------------------
 
