@@ -23,9 +23,9 @@ module Victor
     alias embed <<
 
     def setup(attributes = nil)
-      attributes ||= {}
-      attributes[:width] ||= '100%'
-      attributes[:height] ||= '100%'
+      attributes = attributes ? attributes.dup : {}
+      attributes[attributes.key?('width') ? 'width' : :width] ||= '100%'
+      attributes[attributes.key?('height') ? 'height' : :height] ||= '100%'
 
       @template = attributes[:template] || @template || :default
       @glue = attributes[:glue] || @glue || "\n"

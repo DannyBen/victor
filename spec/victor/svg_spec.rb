@@ -121,6 +121,41 @@ describe Victor::SVG do
         expect(subject.glue).to eq '~~~'
       end
     end
+
+    context 'when reusing an options hash' do
+      it 'does not mutate the provided hash' do
+        options = { viewBox: '0 0 100 100', template: :minimal, glue: '' }
+
+        first = described_class.new options
+        second = described_class.new options
+
+        expect(options).to eq({ viewBox: '0 0 100 100', template: :minimal, glue: '' })
+        expect([first.template, first.glue]).to eq [:minimal, '']
+        expect([second.template, second.glue]).to eq [:minimal, '']
+      end
+    end
+
+    context 'when the provided hash is frozen' do
+      it 'does not raise FrozenError' do
+        options = { viewBox: '0 0 100 100', template: :minimal }.freeze
+        svg = described_class.new options
+
+        expect(svg.template).to eq :minimal
+        expect(svg.svg_attributes.to_s).to eq 'viewBox="0 0 100 100" width="100%" height="100%"'
+      end
+    end
+
+    context 'when width or height are given as string keys' do
+      it 'does not add duplicate default attributes' do
+        subject.setup 'width' => '50%', 'height' => '25%'
+        expect(subject.svg_attributes.to_s).to eq 'width="50%" height="25%"'
+      end
+
+      it 'defaults nil string keys without duplicating attributes' do
+        subject.setup 'width' => nil, 'height' => nil
+        expect(subject.svg_attributes.to_s).to eq 'width="100%" height="100%"'
+      end
+    end
   end
 
   describe '#tag' do
