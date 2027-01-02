@@ -15,9 +15,9 @@ module Victor
         case value
         when Hash
           style = Attributes.new(value).to_style
-          "#{key}=\"#{style}\""
+          "#{key}=#{style.encode(xml: :attr)}"
         when Array
-          "#{key}=\"#{value.join ' '}\""
+          "#{key}=#{value.join(' ').encode(xml: :attr)}"
         when Integer, Float
           "#{key}=\"#{value}\""
         else
