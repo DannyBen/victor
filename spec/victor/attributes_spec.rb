@@ -20,9 +20,19 @@ describe Victor::Attributes do
       expect(attrs.to_s).to eq 'dudes="duke:nukem; vanilla:ice"'
     end
 
+    it 'escapes XML in nested attributes' do
+      attrs = described_class.new style: { font_family: '"Open Sans"', encode_me: '<&>' }
+      expect(attrs.to_s).to eq 'style="font-family:&quot;Open Sans&quot;; encode-me:&lt;&amp;&gt;"'
+    end
+
     it 'converts array to space delimited string' do
       attrs = described_class.new points: [1, 2, 3, 4]
       expect(attrs.to_s).to eq 'points="1 2 3 4"'
+    end
+
+    it 'escapes XML in arrays' do
+      attrs = described_class.new class: ['"quoted"', '<&>']
+      expect(attrs.to_s).to eq 'class="&quot;quoted&quot; &lt;&amp;&gt;"'
     end
 
     it 'writes numbers as is' do
